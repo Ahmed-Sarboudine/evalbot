@@ -1,63 +1,80 @@
-        ; switch.s - routines Switch pour Cortex-M3 Evalbot
-        AREA |.text|, CODE, READONLY
 
-        EXPORT SWITCH_INIT
-        EXPORT READ_SWITCH1
-        EXPORT READ_SWITCH2
+   	
+		AREA    |.text|, CODE, READONLY
+ 
+; This register controls the clock gating logic in normal Run mode
+SYSCTL_PERIPH_GPIO EQU		0x400FE108	; SYSCTL_RCGC2_R (p291 datasheet de lm3s9b92.pdf)
 
-; GPIO D
-SYSCTL_PERIPH_GPIO  EQU 0x400FE108   ; RCGC2
-GPIO_PORTD_BASE     EQU 0x40007000
-GPIO_O_DEN          EQU 0x0000051C
-GPIO_I_PUR          EQU 0x00000510
+; The GPIODATA register is the data register
+GPIO_PORTD_BASE		EQU		0x40007000		; GPIO Port D (APB) base: 0x4000.7000 (p416 datasheet de lm3s9B92.pdf)
 
-SW1_PIN             EQU 0x40        ; PD6
-SW2_PIN             EQU 0x80        ; PD7
-SW_MASK             EQU SW1_PIN+SW2_PIN
+; Digital enable register
+; To use the pin as a digital input or output, the corresponding GPIODEN bit must be set.
+GPIO_O_DEN  		EQU 	0x0000051C  ; GPIO Digital Enable (p437 datasheet de lm3s9B92.pdf)
 
-; ----------------------------------------------------------
-; SWITCH_INIT : configure PD6 & PD7 en entrée avec pull-up
-; ----------------------------------------------------------
+; Pul_up
+GPIO_I_PUR   		EQU 	0x00000510  ; GPIO Pull-Up (p432 datasheet de lm3s9B92.pdf)
+
+; Broches select
+BROCHE6				EQU 	0x40		; bouton 1
+BROCHE7				EQU		0x80		; bouton 2
+BROCHE6_7			EQU		0xc0		; bouton 1 & bouton 2
+	
+
+		;; The EXPORT command specifies that a symbol can be accessed by other shared objects or executables.
+		EXPORT SWITCH_INIT
+		EXPORT READ_SWITCH1
+		EXPORT READ_SWITCH2
+
+;routine d'initialisation des switchs
 SWITCH_INIT
-        LDR r0, =SYSCTL_PERIPH_GPIO
-        LDR r1, [r0]
-        ORR r1, r1, #0x08            ; Enable clock sur GPIO D
-        STR r1, [r0]
+		
+	; ;; Enable the Port D peripheral clock
+	ldr r12, = SYSCTL_PERIPH_GPIO  			;; RCGC2
+	ldr r0, [r12]
+	ORR r0, r0, #0x00000008
+	str r0, [r12]
+	
+	; ;; "There must be a delay of 3 system clocks before any GPIO reg. access  (p413 datasheet de lm3s9B92.pdf)
+	nop
+	nop	   
+	nop
 
-        ; attente 3 cycles
-        NOP
-        NOP
-        NOP
+	ldr r11, = GPIO_PORTD_BASE+GPIO_I_PUR	;; Pull up
+	ldr r0, [r11]
+	orr r0, r0, #BROCHE6_7		
+	str r0, [r11]
+	
+	ldr r11, = GPIO_PORTD_BASE+GPIO_O_DEN	;; Enable Digital Function 
+	ldr r0, [r11]
+	orr r0, r0, #BROCHE6_7		
+	str r0, [r11]
+	
+	ldr r11, = GPIO_PORTD_BASE + (BROCHE6<<2)  ;; @data Register = @base + (mask<<2) ==> Switch
+	ldr r12, = GPIO_PORTD_BASE + (BROCHE7<<2)  ;; @data Register = @base + (mask<<2) ==> Switch
+	
+	BX LR
 
-        ; pull-up et digital enable
-        LDR r0, =GPIO_PORTD_BASE+GPIO_I_PUR
-        MOV r1, #SW_MASK
-        STR r1, [r0]
-
-        LDR r0, =GPIO_PORTD_BASE+GPIO_O_DEN
-        MOV r1, #SW_MASK
-        STR r1, [r0]
-
-        BX lr
-
-; ----------------------------------------------------------
-; READ_SWITCH1 : lit PD6, retourne 0 si appuyé, 1 sinon
-; retour dans r0
-; ----------------------------------------------------------
+;routine de lecture de l'etat du switch 1
 READ_SWITCH1
-        LDR r0, =GPIO_PORTD_BASE + (SW1_PIN<<2)
-        LDR r0, [r0]
-        AND r0, r0, #SW1_PIN
-        BX lr
+	;Lecture du contenu de la valeur d'activation du Switch 1
 
-; ----------------------------------------------------------
-; READ_SWITCH2 : lit PD7, retourne 0 si appuyé, 1 sinon
-; retour dans r0
-; ----------------------------------------------------------
+	ldr r11, = GPIO_PORTD_BASE + (BROCHE6<<2)  ;; @data Register = @base + (mask<<2) ==> Switch
+	LDR r5, [r11]
+	cmp r5,#0x00
+	BX LR
+
+;routine de lecture de l'etat du switch 2
 READ_SWITCH2
-        LDR r0, =GPIO_PORTD_BASE + (SW2_PIN<<2)
-        LDR r0, [r0]
-        AND r0, r0, #SW2_PIN
-        BX lr
+	;Lecture du contenu de la valeur d'activation du Switch 2
 
-        END
+	ldr r12, = GPIO_PORTD_BASE + (BROCHE7<<2)  ;; @data Register = @base + (mask<<2) ==> Switch
+	LDR r5, [r12]
+	cmp r5,#0x00
+	BX LR
+		
+
+;fin du programme
+	NOP
+	NOP
+	END

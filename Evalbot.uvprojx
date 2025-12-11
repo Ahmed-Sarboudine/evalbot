@@ -404,6 +404,11 @@
               <FileType>2</FileType>
               <FilePath>.\switch.s</FilePath>
             </File>
+            <File>
+              <FileName>motor.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\motor.s</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
