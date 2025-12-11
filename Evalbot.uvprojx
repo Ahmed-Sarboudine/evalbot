@@ -389,6 +389,21 @@
               <FileType>2</FileType>
               <FilePath>.\main.s</FilePath>
             </File>
+            <File>
+              <FileName>led.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\led.s</FilePath>
+            </File>
+            <File>
+              <FileName>bumper.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\bumper.s</FilePath>
+            </File>
+            <File>
+              <FileName>switch.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\switch.s</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
