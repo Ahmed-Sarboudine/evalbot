@@ -298,42 +298,6 @@ WAIT_ROTATION_LOOP
 	BX LR
 
 ; ********************************************************
-; CLIGNOTER_LED1 - Fait clignoter LED1 trois fois
-; ********************************************************
-CLIGNOTER_LED1
-	PUSH {LR}
-	
-	MOV r2, #5
-BLINK_LED1_LOOP
-	BL LED5_ON
-	BL WAIT_LED
-	BL LEDS_OFF
-	BL WAIT_LED
-	SUBS r2, r2, #1
-	BNE BLINK_LED1_LOOP
-	
-	POP {LR}
-	BX LR
-
-; ********************************************************
-; CLIGNOTER_LED2 - Fait clignoter LED2 trois fois
-; ********************************************************
-CLIGNOTER_LED2
-	PUSH {LR}
-	
-	MOV r2, #5
-BLINK_LED2_LOOP
-	BL LED4_ON
-	BL WAIT_LED
-	BL LEDS_OFF
-	BL WAIT_LED
-	SUBS r2, r2, #1
-	BNE BLINK_LED2_LOOP
-	
-	POP {LR}
-	BX LR
-
-; ********************************************************
 ; DEMI_TOUR_CLIGNOTER - Clignote les deux LEDs 5 fois pendant demi-tour
 ; ********************************************************
 DEMI_TOUR_CLIGNOTER

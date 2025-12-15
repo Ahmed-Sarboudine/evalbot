@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\Evalbot.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\Evalbot.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Thu Dec 11 11:46:41 2025
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Mon Dec 15 10:54:02 2025
 <BR><P>
 <H3>Maximum Stack Usage =          0 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -14,19 +14,18 @@ Functions with no stack information
 </H3><UL>
  <LI><a href="#[0]">Reset_Handler</a>
  <LI><a href="#[4]">__main</a>
- <LI><a href="#[13]">LEDS_INIT</a>
- <LI><a href="#[15]">LEDS_ON</a>
- <LI><a href="#[18]">LEDS_OFF</a>
- <LI><a href="#[1d]">LEDS_SWITCH</a>
- <LI><a href="#[1c]">LED4_ON</a>
- <LI><a href="#[1b]">LED5_ON</a>
- <LI><a href="#[12]">BUMPERS_INIT</a>
- <LI><a href="#[19]">READ_BUMPER1</a>
- <LI><a href="#[1a]">READ_BUMPER2</a>
- <LI><a href="#[1e]">READ_BUMPERS</a>
- <LI><a href="#[14]">SWITCH_INIT</a>
- <LI><a href="#[16]">READ_SWITCH1</a>
- <LI><a href="#[17]">READ_SWITCH2</a>
+ <LI><a href="#[f]">LEDS_INIT</a>
+ <LI><a href="#[11]">LEDS_ON</a>
+ <LI><a href="#[14]">LEDS_OFF</a>
+ <LI><a href="#[18]">LED4_ON</a>
+ <LI><a href="#[17]">LED5_ON</a>
+ <LI><a href="#[e]">BUMPERS_INIT</a>
+ <LI><a href="#[15]">READ_BUMPER1</a>
+ <LI><a href="#[16]">READ_BUMPER2</a>
+ <LI><a href="#[19]">READ_BUMPERS</a>
+ <LI><a href="#[10]">SWITCH_INIT</a>
+ <LI><a href="#[12]">READ_SWITCH1</a>
+ <LI><a href="#[13]">READ_SWITCH2</a>
  <LI><a href="#[5]">MOTEUR_INIT</a>
  <LI><a href="#[6]">MOTEUR_DROIT_ON</a>
  <LI><a href="#[7]">MOTEUR_DROIT_OFF</a>
@@ -36,10 +35,6 @@ Functions with no stack information
  <LI><a href="#[b]">MOTEUR_DROIT_AVANT</a>
  <LI><a href="#[c]">MOTEUR_GAUCHE_ARRIERE</a>
  <LI><a href="#[d]">MOTEUR_GAUCHE_AVANT</a>
- <LI><a href="#[e]">MOTEUR_DROIT_INVERSE</a>
- <LI><a href="#[f]">MOTEUR_GAUCHE_INVERSE</a>
- <LI><a href="#[10]">SET_VITESSE_DEFAULT</a>
- <LI><a href="#[11]">SET_VITESSE_FORCING</a>
  <LI><a href="#[1]">NmiSR</a>
  <LI><a href="#[2]">FaultISR</a>
  <LI><a href="#[3]">IntDefaultHandler</a>
@@ -71,11 +66,11 @@ Global Symbols
 <BR>[Address Reference Count : 1]<UL><LI> startup.o(RESET)
 </UL>
 <P><STRONG><a name="[4]"></a>__main</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, main.o(.text))
-<BR><BR>[Calls]<UL><LI><a href="#[14]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SWITCH_INIT
-<LI><a href="#[17]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;READ_SWITCH2
-<LI><a href="#[16]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;READ_SWITCH1
-<LI><a href="#[1a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;READ_BUMPER2
-<LI><a href="#[19]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;READ_BUMPER1
+<BR><BR>[Calls]<UL><LI><a href="#[10]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SWITCH_INIT
+<LI><a href="#[13]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;READ_SWITCH2
+<LI><a href="#[12]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;READ_SWITCH1
+<LI><a href="#[16]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;READ_BUMPER2
+<LI><a href="#[15]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;READ_BUMPER1
 <LI><a href="#[5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MOTEUR_INIT
 <LI><a href="#[8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MOTEUR_GAUCHE_ON
 <LI><a href="#[9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MOTEUR_GAUCHE_OFF
@@ -85,61 +80,59 @@ Global Symbols
 <LI><a href="#[7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MOTEUR_DROIT_OFF
 <LI><a href="#[b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MOTEUR_DROIT_AVANT
 <LI><a href="#[a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MOTEUR_DROIT_ARRIERE
-<LI><a href="#[15]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LEDS_ON
-<LI><a href="#[18]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LEDS_OFF
-<LI><a href="#[13]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LEDS_INIT
-<LI><a href="#[1b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED5_ON
-<LI><a href="#[1c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED4_ON
-<LI><a href="#[12]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BUMPERS_INIT
+<LI><a href="#[11]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LEDS_ON
+<LI><a href="#[14]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LEDS_OFF
+<LI><a href="#[f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LEDS_INIT
+<LI><a href="#[17]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED5_ON
+<LI><a href="#[18]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED4_ON
+<LI><a href="#[e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BUMPERS_INIT
 </UL>
 <BR>[Called By]<UL><LI><a href="#[0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Reset_Handler
 </UL>
 
-<P><STRONG><a name="[13]"></a>LEDS_INIT</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, led.o(.text))
+<P><STRONG><a name="[f]"></a>LEDS_INIT</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, led.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main
 </UL>
 
-<P><STRONG><a name="[15]"></a>LEDS_ON</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, led.o(.text))
+<P><STRONG><a name="[11]"></a>LEDS_ON</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, led.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main
 </UL>
 
-<P><STRONG><a name="[18]"></a>LEDS_OFF</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, led.o(.text))
+<P><STRONG><a name="[14]"></a>LEDS_OFF</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, led.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main
 </UL>
 
-<P><STRONG><a name="[1d]"></a>LEDS_SWITCH</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, led.o(.text), UNUSED)
-
-<P><STRONG><a name="[1c]"></a>LED4_ON</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, led.o(.text))
+<P><STRONG><a name="[18]"></a>LED4_ON</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, led.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main
 </UL>
 
-<P><STRONG><a name="[1b]"></a>LED5_ON</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, led.o(.text))
+<P><STRONG><a name="[17]"></a>LED5_ON</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, led.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main
 </UL>
 
-<P><STRONG><a name="[12]"></a>BUMPERS_INIT</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, bumper.o(.text))
+<P><STRONG><a name="[e]"></a>BUMPERS_INIT</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, bumper.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main
 </UL>
 
-<P><STRONG><a name="[19]"></a>READ_BUMPER1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, bumper.o(.text))
+<P><STRONG><a name="[15]"></a>READ_BUMPER1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, bumper.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main
 </UL>
 
-<P><STRONG><a name="[1a]"></a>READ_BUMPER2</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, bumper.o(.text))
+<P><STRONG><a name="[16]"></a>READ_BUMPER2</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, bumper.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main
 </UL>
 
-<P><STRONG><a name="[1e]"></a>READ_BUMPERS</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, bumper.o(.text), UNUSED)
+<P><STRONG><a name="[19]"></a>READ_BUMPERS</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, bumper.o(.text), UNUSED)
 
-<P><STRONG><a name="[14]"></a>SWITCH_INIT</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, switch.o(.text))
+<P><STRONG><a name="[10]"></a>SWITCH_INIT</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, switch.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main
 </UL>
 
-<P><STRONG><a name="[16]"></a>READ_SWITCH1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, switch.o(.text))
+<P><STRONG><a name="[12]"></a>READ_SWITCH1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, switch.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main
 </UL>
 
-<P><STRONG><a name="[17]"></a>READ_SWITCH2</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, switch.o(.text))
+<P><STRONG><a name="[13]"></a>READ_SWITCH2</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, switch.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main
 </UL>
 
@@ -179,19 +172,11 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main
 </UL>
 
-<P><STRONG><a name="[e]"></a>MOTEUR_DROIT_INVERSE</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, motor.o(.text), UNUSED, KEPT)
+<P><STRONG><a name="[1a]"></a>__use_two_region_memory</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, heapauxi.o(.text), UNUSED)
 
-<P><STRONG><a name="[f]"></a>MOTEUR_GAUCHE_INVERSE</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, motor.o(.text), UNUSED, KEPT)
+<P><STRONG><a name="[1b]"></a>__rt_heap_escrow$2region</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, heapauxi.o(.text), UNUSED)
 
-<P><STRONG><a name="[10]"></a>SET_VITESSE_DEFAULT</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, motor.o(.text), UNUSED, KEPT)
-
-<P><STRONG><a name="[11]"></a>SET_VITESSE_FORCING</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, motor.o(.text), UNUSED, KEPT)
-
-<P><STRONG><a name="[1f]"></a>__use_two_region_memory</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, heapauxi.o(.text), UNUSED)
-
-<P><STRONG><a name="[20]"></a>__rt_heap_escrow$2region</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, heapauxi.o(.text), UNUSED)
-
-<P><STRONG><a name="[21]"></a>__rt_heap_expand$2region</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, heapauxi.o(.text), UNUSED)
+<P><STRONG><a name="[1c]"></a>__rt_heap_expand$2region</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, heapauxi.o(.text), UNUSED)
 <P>
 <H3>
 Local Symbols

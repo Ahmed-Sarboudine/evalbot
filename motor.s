@@ -66,20 +66,15 @@ VITESSE_FORCING			EQU     0x152
 		AREA    |.text|, CODE, READONLY
 		ENTRY
 		
-		;; The EXPORT command specifies that a symbol can be accessed by other shared objects or executables.
 		EXPORT	MOTEUR_INIT
 		EXPORT	MOTEUR_DROIT_ON
 		EXPORT  MOTEUR_DROIT_OFF
 		EXPORT  MOTEUR_DROIT_AVANT
 		EXPORT  MOTEUR_DROIT_ARRIERE
-		EXPORT  MOTEUR_DROIT_INVERSE	
 		EXPORT	MOTEUR_GAUCHE_ON
 		EXPORT  MOTEUR_GAUCHE_OFF
 		EXPORT  MOTEUR_GAUCHE_AVANT
 		EXPORT  MOTEUR_GAUCHE_ARRIERE
-		EXPORT  MOTEUR_GAUCHE_INVERSE
-		EXPORT  SET_VITESSE_DEFAULT
-		EXPORT  SET_VITESSE_FORCING
 
 
 MOTEUR_INIT	
@@ -313,45 +308,6 @@ MOTEUR_GAUCHE_AVANT
 		str	r0,[r6]
 		BX	LR		
 
-MOTEUR_DROIT_INVERSE
-		;Inverse Direction (GPIO_D1)
-		ldr	r6, =(GPIODATA_D+(GPIO_1<<2)) 
-		ldr	r1, [r6]
-		EOR	r0, r1, #GPIO_1
-		str	r0,[r6]
-		BX	LR
-
-MOTEUR_GAUCHE_INVERSE
-		;Inverse Direction (GPIO_D1)
-		ldr	r6, =(GPIODATA_H+(GPIO_1<<2)) 
-		ldr	r1, [r6]
-		EOR	r0, r1, #GPIO_1
-		str	r0,[r6]
-		BX	LR
-
-SET_VITESSE_DEFAULT
-	ldr    r6, =PWM0CMPA
-	mov    r0, #VITESSE_DEFAULT
-	str    r0, [r6]
-
-	ldr    r6, =PWM1CMPA
-	mov    r0, #VITESSE_DEFAULT
-	str    r0, [r6]
-
-	BX LR
-	
-SET_VITESSE_FORCING
-		ldr    r6, =PWM0CMPA
-	mov    r0, #VITESSE_FORCING
-	str    r0, [r6]
-
-	ldr    r6, =PWM1CMPA
-	mov    r0, #VITESSE_FORCING
-	str    r0, [r6]
-
-	BX LR
-
-
-	BX LR
+		BX LR
 
 		END

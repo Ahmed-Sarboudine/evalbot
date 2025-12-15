@@ -33,7 +33,6 @@ BROCHE4_5			EQU		0x30		; led1 & led2 sur broche 4 et 5
 		EXPORT	LEDS_INIT
 		EXPORT  LEDS_ON
 		EXPORT  LEDS_OFF
-		EXPORT  LEDS_SWITCH
 		EXPORT 	LED4_ON
 		EXPORT  LED5_ON
 		
@@ -84,14 +83,6 @@ LEDS_OFF
 		STR r0, [r10]
 		BX LR
 	
-;routine pour changer l'etat des deux leds	
-LEDS_SWITCH
-		ldr r10, = GPIO_PORTF_BASE + (BROCHE4_5<<2)
-		ldr r0, [r10]
-		EOR r0, r0, #0x30 ; BROCHE4_5
-		STR r0, [r10]
-		BX LR
-
 ;routine pour allumer la led 4
 LED4_ON
 		ldr r10, = GPIO_PORTF_BASE + (BROCHE4_5<<2)  ;; @data Register = @base + (mask<<2) ==> LED1
