@@ -6,7 +6,7 @@
 ; - Bumper droit: Recule, clignote LED2, tourne à gauche
 ; - Bumper gauche: Recule, clignote LED1, tourne à droite
 ; - Deux bumpers: Demi-tour
-; - Switch 2: Affiche le nombre de collisions
+; - Switch 2: Affiche le nombre de collisions à l'arret
 ; ********************************************************
 
 		AREA    |.text|, CODE, READONLY

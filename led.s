@@ -28,8 +28,7 @@ GPIO_I_PUR   		EQU 	0x00000510  ; GPIO Pull-Up (p432 datasheet de lm3s9B92.pdf)
 BROCHE4				EQU		0x10		; led1
 BROCHE5				EQU		0x20		; led2
 BROCHE4_5			EQU		0x30		; led1 & led2 sur broche 4 et 5
-		
-		;; The EXPORT command specifies that a symbol can be accessed by other shared objects or executables.
+
 		EXPORT	LEDS_INIT
 		EXPORT  LEDS_ON
 		EXPORT  LEDS_OFF
