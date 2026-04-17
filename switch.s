@@ -21,7 +21,7 @@ BROCHE7				EQU		0x80		; bouton 2
 BROCHE6_7			EQU		0xc0		; bouton 1 & bouton 2
 	
 
-		;; The EXPORT command specifies that a symbol can be accessed by other shared objects or executables.
+		;; Les fonctions exportées 
 		EXPORT SWITCH_INIT
 		EXPORT READ_SWITCH1
 		EXPORT READ_SWITCH2
@@ -57,7 +57,6 @@ SWITCH_INIT
 
 ;routine de lecture de l'etat du switch 1
 READ_SWITCH1
-	;Lecture du contenu de la valeur d'activation du Switch 1
 
 	ldr r11, = GPIO_PORTD_BASE + (BROCHE6<<2)  ;; @data Register = @base + (mask<<2) ==> Switch
 	LDR r5, [r11]
@@ -66,7 +65,6 @@ READ_SWITCH1
 
 ;routine de lecture de l'etat du switch 2
 READ_SWITCH2
-	;Lecture du contenu de la valeur d'activation du Switch 2
 
 	ldr r12, = GPIO_PORTD_BASE + (BROCHE7<<2)  ;; @data Register = @base + (mask<<2) ==> Switch
 	LDR r5, [r12]

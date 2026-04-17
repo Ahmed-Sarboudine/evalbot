@@ -4,25 +4,25 @@
 		AREA    |.text|, CODE, READONLY
  
 ; This register controls the clock gating logic in normal Run mode
-SYSCTL_PERIPH_GPIO EQU		0x400FE108	; SYSCTL_RCGC2_R (p291 datasheet de lm3s9b92.pdf)
+SYSCTL_PERIPH_GPIO EQU		0x400FE108 ; SYSCTL_RCGC2_R (p291 datasheet de lm3s9b92.pdf)
 
 ; The GPIODATA register is the data register
-GPIO_PORTF_BASE		EQU		0x40025000	; GPIO Port F (APB) base: 0x4002.5000 (p416 datasheet de lm3s9B92.pdf)
+GPIO_PORTF_BASE		EQU		0x40025000 ; GPIO Port F (APB) base: 0x4002.5000 (p416 datasheet de lm3s9B92.pdf)
 
 ; configure the corresponding pin to be an output
 ; all GPIO pins are inputs by default
-GPIO_O_DIR   		EQU 	0x00000400  ; GPIO Direction (p417 datasheet de lm3s9B92.pdf)
+GPIO_O_DIR   		EQU 	0x00000400 ; GPIO Direction (p417 datasheet de lm3s9B92.pdf)
 
 ; The GPIODR2R register is the 2-mA drive control register
 ; By default, all GPIO pins have 2-mA drive.
-GPIO_O_DR2R   		EQU 	0x00000500  ; GPIO 2-mA Drive Select (p428 datasheet de lm3s9B92.pdf)
+GPIO_O_DR2R   		EQU 	0x00000500 ; GPIO 2-mA Drive Select (p428 datasheet de lm3s9B92.pdf)
 
 ; Digital enable register
 ; To use the pin as a digital input or output, the corresponding GPIODEN bit must be set.
-GPIO_O_DEN  		EQU 	0x0000051C  ; GPIO Digital Enable (p437 datasheet de lm3s9B92.pdf)
+GPIO_O_DEN  		EQU 	0x0000051C ; GPIO Digital Enable (p437 datasheet de lm3s9B92.pdf)
 
 ; Pul_up
-GPIO_I_PUR   		EQU 	0x00000510  ; GPIO Pull-Up (p432 datasheet de lm3s9B92.pdf)
+GPIO_I_PUR   		EQU 	0x00000510 ; GPIO Pull-Up (p432 datasheet de lm3s9B92.pdf)
 
 ; Broches select
 BROCHE4				EQU		0x10		; led1
@@ -82,14 +82,14 @@ LEDS_OFF
 		STR r0, [r10]
 		BX LR
 	
-;routine pour allumer la led 4
+; led 4
 LED4_ON
 		ldr r10, = GPIO_PORTF_BASE + (BROCHE4_5<<2)  ;; @data Register = @base + (mask<<2) ==> LED1
 		ldr r0, = BROCHE4
 		STR r0, [r10]
 		BX LR
 
-;routine pour allumer la led 5
+; led 5
 LED5_ON
 		ldr r10, = GPIO_PORTF_BASE + (BROCHE4_5<<2)  ;; @data Register = @base + (mask<<2) ==> LED1
 		ldr r0, = BROCHE5

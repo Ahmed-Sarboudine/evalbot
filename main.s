@@ -1,19 +1,19 @@
-; ********************************************************
+; ===================
 ; main.s - Auto Tamponneuse Électrique
-; ********************************************************
+; ===================
 ; Projet d'architecture - Evalbot
 ; - Switch 1: Avancer/Arrêt
 ; - Bumper droit: Recule, clignote LED2, tourne à gauche
 ; - Bumper gauche: Recule, clignote LED1, tourne à droite
 ; - Deux bumpers: Demi-tour
 ; - Switch 2: Affiche le nombre de collisions à l'arret
-; ********************************************************
+; ===================
 
 		AREA    |.text|, CODE, READONLY
 		ENTRY
 		EXPORT	__main
 	
-		; Import Motor functions
+		; Les fonctions moteurs
 		IMPORT	MOTEUR_INIT					; initialise les moteurs
 		IMPORT	MOTEUR_DROIT_ON				; activer le moteur droit
 		IMPORT  MOTEUR_DROIT_OFF			; déactiver le moteur droit
@@ -24,37 +24,37 @@
 		IMPORT  MOTEUR_GAUCHE_AVANT			; moteur gauche tourne vers l'avant
 		IMPORT  MOTEUR_GAUCHE_ARRIERE		; moteur gauche tourne vers l'arrière
 			
-		; Import Bumper functions
+		; les fonctions bumpers
 		IMPORT BUMPERS_INIT					; initialiser les bumpers
 		IMPORT READ_BUMPER1					; lire l'état du bumper 1
 		IMPORT READ_BUMPER2					; lire l'état du bumper 2
 		IMPORT READ_BUMPERS					; lire l'état des deux bumpers
 			
-		; Import LED functions
+		; Les fonction Led
 		IMPORT LEDS_INIT					; initialisation des leds
 		IMPORT LEDS_ON						; allumer les deux leds
 		IMPORT LEDS_OFF						; éteindre les deux leds
 		IMPORT LED5_ON						; allumer la led5 (LED1)
 		IMPORT LED4_ON						; allumer la led4 (LED2)
 		
-		; Import Switch functions	
+		; Les fonctions des switchs	
 		IMPORT SWITCH_INIT					; initialiser les boutons switchs
 		IMPORT READ_SWITCH1					; lire l'état du switch 1
 		IMPORT READ_SWITCH2					; lire l'état du switch 2
 
-; ********************************************************
-; Variables globales (dans la RAM)
-; ********************************************************
+; ===================
+; Variables globales
+; ===================
 		AREA    |.data|, DATA, READWRITE
 collision_count 	DCD 0		; Compteur de collisions
 
-; ********************************************************
+; ===================
 ; Programme Principal
-; ********************************************************
+; ===================
 		AREA    |.text|, CODE, READONLY
 
 __main
-	; === Initialisation ===
+	; === Initialisation de toutes les composants ===
 	BL BUMPERS_INIT
 	BL MOTEUR_INIT
 	BL LEDS_INIT
@@ -65,9 +65,9 @@ __main
 	MOV r1, #0
 	STR r1, [r0]
 	
-; ********************************************************
+; ===================
 ; ATTENTE_DEMARRAGE - Attendre switch 1 pour démarrer
-; ********************************************************
+; ===================
 ATTENTE_DEMARRAGE
 	BL MOTEUR_GAUCHE_OFF
 	BL MOTEUR_DROIT_OFF
@@ -86,9 +86,9 @@ ATTENTE_LOOP
 	
 	B ATTENTE_LOOP
 
-; ********************************************************
+; ===================
 ; DEMARRAGE - Démarrer les moteurs
-; ********************************************************
+; ===================
 DEMARRAGE
 	; Attendre relâchement du switch 1
 	BL READ_SWITCH1
@@ -102,9 +102,9 @@ DEMARRAGE
 	BL MOTEUR_GAUCHE_AVANT
 	BL LEDS_OFF					; LEDs éteintes = en marche
 
-; ********************************************************
+; ===================
 ; BOUCLE_PRINCIPALE - Robot en mouvement
-; ********************************************************
+; ===================
 BOUCLE_PRINCIPALE
 	; Vérifier switch 1 pour arrêter
 	BL READ_SWITCH1
@@ -123,41 +123,41 @@ BOUCLE_PRINCIPALE
 	
 	B BOUCLE_PRINCIPALE
 
-; ********************************************************
+; ===================
 ; COLLISION_DETECTEE_DROITE - Bumper droit détecté, attendre ~1 seconde
-; ********************************************************
+; ===================
 COLLISION_DETECTEE_DROITE
 	; Attendre environ 0.5 seconde pour vérifier si l'autre bumper s'active aussi
-	LDR r3, =0x7FFFF			; Compteur pour ~0.5 seconde
+	LDR r3, =0x7FFFF ; Compteur pour ~0.5 seconde
 ATTENTE_DOUBLE_DROITE
 	BL READ_BUMPER2
 	CMP r5, #0x00
-	BEQ COLLISION_DOUBLE		; L'autre bumper aussi activé = collision double
+	BEQ COLLISION_DOUBLE ; L'autre bumper aussi activé = collision double
 	SUBS r3, r3, #1
 	BNE ATTENTE_DOUBLE_DROITE
 	
 	; Toujours que le bumper droit après 0.5 seconde
 	B COLLISION_DROITE
 
-; ********************************************************
+; ===================
 ; COLLISION_DETECTEE_GAUCHE - Bumper gauche détecté, attendre ~1 seconde
-; ********************************************************
+; ===================
 COLLISION_DETECTEE_GAUCHE
 	; Attendre environ 0.5 seconde pour vérifier si l'autre bumper s'active aussi
-	LDR r3, =0x7FFFF			; Compteur pour ~0.5 seconde
+	LDR r3, =0x7FFF ; Compteur pour ~0.5 seconde
 ATTENTE_DOUBLE_GAUCHE
 	BL READ_BUMPER1
 	CMP r5, #0x00
-	BEQ COLLISION_DOUBLE		; L'autre bumper aussi activé = collision double
+	BEQ COLLISION_DOUBLE ; L'autre bumper aussi activé = collision double
 	SUBS r3, r3, #1
 	BNE ATTENTE_DOUBLE_GAUCHE
 	
 	; Toujours que le bumper gauche après 0.5 seconde
 	B COLLISION_GAUCHE
 
-; ********************************************************
+; ===================
 ; ARRET_DEMANDE - Arrêt demandé par switch 1
-; ********************************************************
+; ===================
 ARRET_DEMANDE
 	; Attendre relâchement du switch 1
 	BL READ_SWITCH1
@@ -167,9 +167,9 @@ ARRET_DEMANDE
 	; Retourner à l'attente
 	B ATTENTE_DEMARRAGE
 
-; ********************************************************
+; ===================
 ; COLLISION_DROITE - Bumper droit activé
-; ********************************************************
+; ===================
 COLLISION_DROITE
 	; Incrémenter compteur
 	LDR r0, =collision_count
@@ -177,22 +177,22 @@ COLLISION_DROITE
 	ADD r1, r1, #1
 	STR r1, [r0]
 	
-	; 1. Recul léger
+	; Reculer légèrement pour pas se reprendre l'obstacle
 	BL LEGER_RECUL
 	
-	; 2. Tourner à gauche ET clignoter LED1 (5 fois)
+	; Tourner à gauche ET clignoter LED1
 	BL MOTEUR_DROIT_AVANT
 	BL MOTEUR_GAUCHE_ARRIERE
 	BL TOURNER_CLIGNOTER_LED1
 	BL TOURNER_CLIGNOTER_LED1	; Double pour vraie rotation
 	
-	; Reprendre en avant
+	; Re aller tout droit
 	BL MOTEUR_GAUCHE_AVANT
 	B BOUCLE_PRINCIPALE
 
-; ********************************************************
+; ===================
 ; COLLISION_GAUCHE - Bumper gauche activé
-; ********************************************************
+; ===================
 COLLISION_GAUCHE
 	; Incrémenter compteur
 	LDR r0, =collision_count
@@ -200,22 +200,22 @@ COLLISION_GAUCHE
 	ADD r1, r1, #1
 	STR r1, [r0]
 	
-	; 1. Recul léger
+	; Reculer légèrement pour pas se reprendre l'obstacle
 	BL LEGER_RECUL
 	
-	; 2. Tourner à droite ET clignoter LED2 (5 fois)
+	; Tourner à droite ET clignoter LED2
 	BL MOTEUR_DROIT_ARRIERE
 	BL MOTEUR_GAUCHE_AVANT
 	BL TOURNER_CLIGNOTER_LED2
 	BL TOURNER_CLIGNOTER_LED2	; Double pour vraie rotation
 	
-	; Reprendre en avant
+	; Re aller tout droit
 	BL MOTEUR_DROIT_AVANT
 	B BOUCLE_PRINCIPALE
 
-; ********************************************************
+; ===================
 ; COLLISION_DOUBLE - Les deux bumpers activés (demi-tour)
-; ********************************************************
+; ===================
 COLLISION_DOUBLE
 	; Incrémenter compteur
 	LDR r0, =collision_count
@@ -223,24 +223,24 @@ COLLISION_DOUBLE
 	ADD r1, r1, #1
 	STR r1, [r0]
 	
-	; 1. Recul léger
+	; Reculer légèrement pour pas se reprendre l'obstacle
 	BL LEGER_RECUL
 	
-	; 2. Demi-tour ET clignoter les deux LEDs (5 fois)
+	; Demi-tour ET clignoter les deux LEDs (pcq on fait demi-tour)
 	BL MOTEUR_DROIT_ARRIERE
 	BL MOTEUR_GAUCHE_AVANT
 	BL DEMI_TOUR_CLIGNOTER
 	BL DEMI_TOUR_CLIGNOTER		; Double le temps
 	BL DEMI_TOUR_CLIGNOTER		; Triple pour vrai demi-tour
 	
-	; Reprendre en avant
+	; Re aller tout droit
 	BL MOTEUR_DROIT_AVANT
 	BL LEDS_OFF
 	B BOUCLE_PRINCIPALE
 
-; ********************************************************
+; ===================
 ; AFFICHER_COLLISIONS - Affiche le nombre de collisions
-; ********************************************************
+; ===================
 AFFICHER_COLLISIONS
 	; Attendre relâchement du switch 2
 	BL READ_SWITCH2
@@ -273,9 +273,9 @@ FIN_AFFICHAGE
 	BL WAIT_ROTATION
 	B ATTENTE_DEMARRAGE
 
-; ********************************************************
+; ===================
 ; WAIT_LED - Timer court pour clignotement
-; ********************************************************
+; ===================
 WAIT_LED	
 	PUSH {r1}
 	LDR r1, =0xAFFFF 
@@ -285,9 +285,9 @@ WAIT_LED_LOOP
 	POP {r1}
 	BX LR
 
-; ********************************************************
+; ===================
 ; WAIT_ROTATION - Timer long pour rotation
-; ********************************************************
+; ===================
 WAIT_ROTATION
 	PUSH {r1}
 	LDR r1, =0xAFFFFF
@@ -297,9 +297,9 @@ WAIT_ROTATION_LOOP
 	POP {r1}
 	BX LR
 
-; ********************************************************
+; ===================
 ; DEMI_TOUR_CLIGNOTER - Clignote les deux LEDs 5 fois pendant demi-tour
-; ********************************************************
+; ===================
 DEMI_TOUR_CLIGNOTER
 	PUSH {LR}
 	
@@ -315,9 +315,9 @@ DEMI_TOUR_BLINK_LOOP
 	POP {LR}
 	BX LR
 
-; ********************************************************
+; ===================
 ; TOURNER_CLIGNOTER_LED1 - Clignote LED1 5 fois pendant rotation
-; ********************************************************
+; ===================
 TOURNER_CLIGNOTER_LED1
 	PUSH {LR}
 	
@@ -333,9 +333,9 @@ TOURNER_BLINK_LED1_LOOP
 	POP {LR}
 	BX LR
 
-; ********************************************************
+; ===================
 ; TOURNER_CLIGNOTER_LED2 - Clignote LED2 5 fois pendant rotation
-; ********************************************************
+; ===================
 TOURNER_CLIGNOTER_LED2
 	PUSH {LR}
 	
@@ -351,9 +351,9 @@ TOURNER_BLINK_LED2_LOOP
 	POP {LR}
 	BX LR
 
-; ********************************************************
+; ===================
 ; LEGER_RECUL - Effectue un léger recul
-; ********************************************************
+; ===================
 LEGER_RECUL
 	PUSH {LR}
 	
